@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منيو غربال</title>
-<meta name="claude:search" content="Simple Arabic right-to-left online menu for Ghirbal, a specialty rice restaurant, made to open from a QR code on a phone. Guests jump between rice dishes, salads, sauces, chicken and meat without rice, sides and drinks, and see a photo of each dish with its sizes and prices in Jordanian dinars, plus the phone number and address for orders. Plain white background with terracotta text and accents; it opens with a short animation of a shaking rice sieve dropping grains before the logo appears, and dishes fade in as you scroll. Also known as a QR menu or digital menu.">
+<meta name="claude:search" content="Simple Arabic right-to-left online menu for Ghirbal, a specialty rice restaurant, made to open from a QR code on a phone. Guests jump between chicken rice dishes, meat rice dishes, salads, sauces, chicken and meat without rice, sides and drinks, and see a photo of each dish with its sizes and prices in Jordanian dinars, plus the phone number and address for orders. Plain white background with terracotta text and accents; it opens with a short animation of a shaking rice sieve dropping grains before the logo appears, and dishes fade in as you scroll. Also known as a QR menu or digital menu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -49,6 +49,9 @@ section>.unit{text-align:center;font-size:14px;color:var(--soft);margin-bottom:1
 footer{max-width:760px;margin:24px auto 0;padding:22px 16px 32px;border-top:1px solid var(--line);text-align:center;display:grid;gap:6px}
 footer .ph{font-size:24px;font-weight:700;direction:ltr;text-decoration:none}
 
+.pt{font-size:14px;font-weight:600;background:var(--t);color:#fff;border-radius:999px;padding:1px 10px;vertical-align:middle}
+.mp{position:relative;width:min(100%,300px);margin:0 auto}
+.mb{position:absolute;bottom:4%;left:0;width:34%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 16px #4E190533}
 /* intro */
 #intro{position:fixed;inset:0;z-index:100;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .7s ease,visibility .7s;cursor:pointer}
 #intro.out{opacity:0;visibility:hidden}
@@ -133,16 +136,19 @@ const IMG={"الزرب": "zarb", "المندي": "mandi", "البرياني ال
 const pic=(n,c)=>IMG[n]?`<img class="${c}" src="img/${IMG[n]}.webp" alt="${n}" loading="lazy" width="320" height="320">`:"";
 const fmt=v=>(+v).toFixed(2).replace(/\.00$/,"");
 const grid=o=>`<div class="grid">${o.map(([k,v])=>`<div><span>${k}</span><b>${fmt(v)}</b></div>`).join("")}</div>`;
-const secs=[["rice","أطباق الأرز"],...LISTS.map(([id,t])=>[id,t])];
+const MEAT_ALL=true;
+const secs=[["chicken","أطباق الدجاج"],["meat","أطباق اللحم"],...LISTS.map(([id,t])=>[id,t])];
 document.getElementById("nav").innerHTML=secs.map(([id,t])=>`<a href="#${id}">${t}</a>`).join("");
 document.getElementById("list").innerHTML=
- `<section id="rice"><h2>أطباق الأرز</h2><p class="unit">الأسعار بالدينار الأردني</p>${RICE.map(([n,d,lamb])=>`<article class="card">${pic(n,"hero")}<h3>${n}</h3><p class="d">${d}</p><p class="lab">دجاج مع رز</p>${grid(CH)}${lamb?`<p class="lab">لحم مع رز</p>${grid(LM)}`:""}</article>`).join("")}</section>`+
+ `<section id="chicken"><h2>أطباق الدجاج</h2><p class="unit">رز مع دجاج · الأسعار بالدينار الأردني</p>${RICE.map(([n,d])=>`<article class="card">${pic(n,"hero")}<h3>${n} <small class="pt">دجاج</small></h3><p class="d">${d}</p><p class="lab">دجاج مع رز</p>${grid(CH)}</article>`).join("")}</section>`+
+ `<section id="meat"><h2>أطباق اللحم</h2><p class="unit">رز مع لحم · الأسعار بالدينار الأردني</p>${RICE.filter(r=>MEAT_ALL||r[2]).map(([n])=>`<article class="card"><div class="mp">${pic(n,"hero")}<img class="mb" src="img/meat.webp" alt="" loading="lazy"></div><h3>${n} <small class="pt">لحم</small></h3><p class="lab">لحم مع رز</p>${grid(LM)}</article>`).join("")}</section>`+
  LISTS.map(([id,t,items])=>`<section id="${id}"><h2>${t}</h2><p class="unit">الأسعار بالدينار الأردني</p><div class="list">${items.map(([n,d,p])=>`<div class="item">${pic(n,"th")}<div><h3>${n}</h3>${d?`<p>${d}</p>`:""}</div>${p==null?'<b class="ask">اسأل عن السعر</b>':`<b>${fmt(p)}</b>`}</div>`).join("")}</div></section>`).join("");
 const links=[...document.querySelectorAll("nav a")];
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>{const on=a.hash==="#"+e.target.id;a.classList.toggle("on",on);if(on){const n=a.parentNode;n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2})}})}},{rootMargin:"-80px 0px -70% 0px"});
 document.querySelectorAll("section").forEach(s=>spy.observe(s));
 addEventListener("claude:export",e=>e.detail.setRows("#list",[
- ...RICE.map(([n,d,l])=>({"القسم":"أطباق الأرز","الصنف":n,"الوصف":d,"السعر (د.أ)":[...CH,...(l?LM:[])].map(([k,v])=>k+": "+fmt(v)).join("، ")})),
+ ...RICE.map(([n,d])=>({"القسم":"أطباق الدجاج","الصنف":n+" دجاج","الوصف":d,"السعر (د.أ)":CH.map(([k,v])=>k+": "+fmt(v)).join("، ")})),
+ ...RICE.filter(r=>MEAT_ALL||r[2]).map(([n])=>({"القسم":"أطباق اللحم","الصنف":n+" لحم","الوصف":"","السعر (د.أ)":LM.map(([k,v])=>k+": "+fmt(v)).join("، ")})),
  ...LISTS.flatMap(([,t,items])=>items.map(([n,d,p])=>({"القسم":t,"الصنف":n,"الوصف":d,"السعر (د.أ)":p==null?"اسأل عن السعر":fmt(p)})))]));
 }
 {
