@@ -29,7 +29,7 @@ section{padding-top:28px}
 section>h2{font-size:26px;text-align:center;margin-bottom:4px}
 section>.unit{text-align:center;font-size:14px;color:var(--soft);margin-bottom:14px}
 .card{border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin-top:12px}
-.hero{display:block;position:relative;z-index:0;width:min(100%,300px);height:auto;aspect-ratio:1;margin:0 auto 8px;object-fit:cover}
+.hero{display:block;position:relative;z-index:0;border-radius:50%;clip-path:circle(50%);width:min(100%,300px);height:auto;aspect-ratio:1;margin:0 auto 8px;object-fit:cover}
 .th{width:72px;height:72px;flex:none;border-radius:14px;object-fit:cover}
 .card h3{font-size:22px;line-height:1.25;text-align:center}
 .card .d{text-align:center}
@@ -67,7 +67,6 @@ footer .ph{font-size:24px;font-weight:700;direction:ltr;text-decoration:none}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 
-@keyframes spin{to{transform:rotate(360deg)}}
 .hero{transition:transform .6s}
 .grid div{transition:background .2s,color .2s,transform .2s}
 .grid div:hover,.grid div:active{background:var(--t);color:#fff;transform:translateY(-2px)}
